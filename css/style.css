@@ -234,3 +234,16 @@ footer a{color:rgba(246,236,216,.8)}
  .checks{order:7;margin-bottom:34px}
  .badge150{width:76px;height:76px;font-size:25px}
 }
+/* hero v2: composição única (avatar + livros + grade de pratos) */
+.visual{height:auto!important;align-self:end}
+.visual .comp{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.visual .bubble{position:absolute;z-index:2;right:6%;top:3%;background:var(--amber);color:var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px;font:600 13px/1.2 'DM Sans';box-shadow:0 10px 24px rgba(0,0,0,.3);text-align:left;max-width:150px}
+.visual .bubble b{display:block;font:800 16px/1.1 'Bitter'}
+@media (min-width:901px){.hero .txt{padding-bottom:90px}}
+@media (max-width:900px){
+ .visual{margin:-4px -20px 0!important;width:calc(100% + 40px)!important}
+ .visual .comp{max-width:520px}
+ .visual .bubble{right:5%;top:2%;font-size:11px;padding:6px 11px;max-width:130px}
+ .visual .bubble b{font-size:14px}
+ .hero .txt .btn{position:relative;z-index:3;margin-top:-34px}
+}
