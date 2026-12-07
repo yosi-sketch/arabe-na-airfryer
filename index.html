@@ -280,17 +280,17 @@
   if(!mobile){
     document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=5) open(); });
   } else {
-    // rolagem rápida pra cima
-    var lastY=scrollY, lastT=Date.now();
-    addEventListener('scroll',function(){
-      var y=scrollY, t=Date.now(), dy=lastY-y, dt=t-lastT;
-      if(y>800 && dy>0 && dt>0 && dy/dt>2.2) open();
-      lastY=y; lastT=t;
-    },{passive:true});
-    // 30 s sem clicar em nada
-    var idle; function reset(){ clearTimeout(idle); idle=setTimeout(open,30000); }
-    ['click','touchend'].forEach(function(ev){ document.addEventListener(ev,reset,{passive:true}); });
-    reset();
+    // Mobile: só abre quando a pessoa aperta "voltar" pra sair.
+    // Cria 1 entrada no histórico no 1º toque (precisa de gesto real pro navegador respeitar).
+    var trapped=false, viaBack=false;
+    function arm(){ if(trapped||shown) return; trapped=true; try{ history.pushState({aaTrap:1},'',location.href); }catch(e){} }
+    ['touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,arm,{passive:true}); });
+    addEventListener('popstate',function(){
+      if(!trapped) return; trapped=false;
+      if(!shown && !leaving){ viaBack=true; open(); }
+    });
+    // "Não, obrigado" depois do voltar = sai de verdade
+    document.getElementById('popNo').addEventListener('click',function(){ if(viaBack){ leaving=true; history.back(); } });
   }
 })();
 </script>
