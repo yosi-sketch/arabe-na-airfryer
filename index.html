@@ -280,14 +280,15 @@
   if(!mobile){
     document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=5) open(); });
   } else {
-    // Mobile: só abre quando a pessoa aperta "voltar" pra sair.
-    // Cria 1 entrada no histórico no 1º toque (precisa de gesto real pro navegador respeitar).
-    var trapped=false, viaBack=false;
-    function arm(){ if(trapped||shown) return; trapped=true; try{ history.pushState({aaTrap:1},'',location.href); }catch(e){} }
+    // Mobile: 1º "voltar" não faz nada (pode ser sem querer); 2º "voltar" abre o popup.
+    // As entradas do histórico são criadas no 1º toque (precisa de gesto real pro navegador respeitar).
+    var traps=0, armed=false, viaBack=false;
+    function arm(){ if(armed||shown) return; armed=true;
+      try{ history.pushState({aaTrap:1},'',location.href); history.pushState({aaTrap:2},'',location.href); traps=2; }catch(e){} }
     ['touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,arm,{passive:true}); });
     addEventListener('popstate',function(){
-      if(!trapped) return; trapped=false;
-      if(!shown && !leaving){ viaBack=true; open(); }
+      if(traps<=0) return; traps--;
+      if(traps===0 && !shown && !leaving){ viaBack=true; open(); }
     });
     // "Não, obrigado" depois do voltar = sai de verdade
     document.getElementById('popNo').addEventListener('click',function(){ if(viaBack){ leaving=true; history.back(); } });
